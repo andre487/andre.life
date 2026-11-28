@@ -1,7 +1,7 @@
 const fs = require('fs');
 const crypto = require('crypto');
 const path = require('path');
-const {BUILD_DIR, SRC_DIR, YT_DATA_DIR} = require('./consts');
+const {BUILD_DIR, SRC_DIR} = require('./consts');
 
 const BASE_URL_PATH = process.env['BASE_URL_PATH'] || '/';
 
@@ -18,38 +18,8 @@ module.exports = function(handlebars) {
 
     handlebars.registerHelper('asset', assetFunc);
 
-    handlebars.registerHelper('storyCover', function(file) {
-        return assetFunc('story-covers/' + file);
-    });
-
-    handlebars.registerHelper('ifEquals', function(a, b, ops) {
-        return a === b ? ops.fn(this) : ops.inverse(this);
-    });
-
     handlebars.registerHelper('ifNotEquals', function(a, b, ops) {
         return a !== b ? ops.fn(this) : ops.inverse(this);
-    });
-
-    handlebars.registerHelper('jsonDump', function(data) {
-        console.dir(data);
-        return JSON.stringify(data, null, 2);
-    });
-
-    handlebars.registerHelper('varDump', function(data) {
-        console.dir(data);
-
-        let tp = typeof data;
-        if (data === null) {
-            tp = 'null';
-        }
-
-        let res = tp;
-        if (tp == 'object') {
-            res += `<${data.constructor.name}>`;
-        }
-        res += ': ' + JSON.stringify(data, null, 2);
-
-        return res;
     });
 
     function assetFunc(file) {
@@ -58,9 +28,6 @@ module.exports = function(handlebars) {
             let filePath = path.join(BUILD_DIR, 'assets', file);
             if (!fs.existsSync(filePath)) {
                 filePath = path.join(SRC_DIR, 'assets', file);
-            }
-            if (!fs.existsSync(filePath)) {
-                filePath = path.join(YT_DATA_DIR, file);
             }
             if (!fs.existsSync(filePath)) {
                 throw new Error(`There is no file ${file}`);

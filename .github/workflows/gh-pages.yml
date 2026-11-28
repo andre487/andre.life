@@ -11,14 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '26'
       - name: Install dependencies
         run: npm run deps:ci
       - name: Build site
-        run: >-
-          export NODE_ENV=prod;
-          export YOUTUBE_API_KEY=${{ secrets.YOUTUBE_API_KEY }};
-          npm run build
+        env:
+          NODE_ENV: prod
+        run: npm run build
       - name: Publish content to GitHub Pages
         uses: andre487/publish-to-orphan-gh-pages@v1.2.4
         with:

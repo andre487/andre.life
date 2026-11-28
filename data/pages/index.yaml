@@ -1,11 +1,10 @@
 lang: ru
 pageHeader: Андрей Прокопюк
-socialText: Страница со всякой информацией
+socialText: Страница со всякой информацией
 summary: >-
   Привет!<br>
-  Я&nbsp;Андрей, разработчик и&nbsp;немного писатель.<br>
-  Работаю в&nbsp;Яндексе fullstack-разработчиком, пишу рассказы.<br>
-  У&nbsp;меня есть Telegram и&nbsp;VK, есть кое-какие свои проекты на&nbsp;GitHub.
+  Я Андрей, также известный как andre487. Пишу код и книги.<br>
+  У меня есть Telegram и VK, есть кое-какие свои проекты на GitHub.
 socialNetworks:
   - title: Telegram
     login: project_487
@@ -16,24 +15,3 @@ socialNetworks:
   - title: GitHub
     login: andre487
     url: https://github.com/andre487
-techTalks:
-  - link: https://youtu.be/Whm2FMBIgA0
-    autoSnippet: true
-    description:
-      - >-
-        Выступление на&nbsp;Holy.js о&nbsp;том, как&nbsp;подойти к&nbsp;скорости веб-сервиса
-        как&nbsp;к&nbsp;систематической деятельности: от&nbsp;построения измерений,
-        через&nbsp;инструменты к&nbsp;оптимизациям
-      - >-
-        Доклад был двойной, вторая часть&nbsp;–
-        <a href="https://youtu.be/TzCMDlYMydA" target="_blank" rel="noopener">о&nbsp;тонкостях создания инструментов</a>
-        от&nbsp;<a href="https://twitter.com/st00nsa" target="_blank" rel="noopener">Алексея&nbsp;Калмакова</a>
-  - link: https://youtu.be/NhQL6jRMlZI
-    autoSnippet: true
-    description:
-      - Рассказ на Яндекс.Субботнике о&nbsp;том, как&nbsp;мы&nbsp;работаем над&nbsp;скоростью Поиска в&nbsp;Яндексе
-  - link: https://youtu.be/CnsrImdBYz8
-    autoSnippet: true
-    description:
-      - Круглый стол Avito по&nbsp;скорости фронтенда с&nbsp;моим участием
-literature: null

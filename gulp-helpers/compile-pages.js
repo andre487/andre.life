@@ -2,7 +2,6 @@ const fs = require('fs');
 const handlebars = require('handlebars');
 const handlebarsLayouts = require('handlebars-layouts');
 const through = require('through2');
-const Vinyl = require('vinyl');
 const registerHelpers = require('./hbs-helpers');
 const {LAYOUT_FILE} = require('./consts');
 const {getPageContext} = require('./common');
@@ -11,7 +10,7 @@ handlebarsLayouts.register(handlebars);
 handlebars.registerPartial('layout', fs.readFileSync(LAYOUT_FILE, 'utf8'));
 registerHelpers(handlebars);
 
-module.exports = through.obj((file, encoding, callback) => {
+module.exports = through.objectTransform((file, encoding, callback) => {
     if (file.isNull() || file.isDirectory()) {
         return callback(null, file);
     }
@@ -32,9 +31,8 @@ async function compilePage(file) {
         .compile(file.contents.toString())(context)
         .normalize('NFC');
 
-    const result = new Vinyl(file);
-    result.basename = `${pageName}.html`;
-    result.contents = Buffer.from(pageHtml);
+    file.basename = `${pageName}.html`;
+    file.contents = Buffer.from(pageHtml);
 
-    return result;
+    return file;
 }

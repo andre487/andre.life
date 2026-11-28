@@ -1,15 +1,51 @@
 {{#extend "layout" page="index"}}
     {{#content "head"}}
         <meta name="google-site-verification" content="R71LZgXmhewXH4QOZl3IzTLY7iM7b2cq_rs7IQZIdzY" />
+        <link rel="stylesheet" href="{{asset "index.css"}}">
     {{/content}}
 
     {{#content "description"}}Страница Андрея Прокопюка{{/content}}
 
-    {{#content "head"}}
-        <link rel="stylesheet" href="{{asset "index.css"}}">
-    {{/content}}
-
     {{#content "content"}}
+        <section class="document-section">
+            <header>
+                <h2 class="document-section__header">
+                    <a id="illusions-book" href="#illusions-book" class="anchor-link">
+                        Лицевая сторона иллюзий
+                    </a>
+                </h2>
+            </header>
+            <div class="book">
+                <div>
+                    <a href="https://illusions-book.ru" target="_blank" class="book__link">
+                        <picture>
+                            <source srcset="{{asset "illusions-book.avif"}}" type="image/avif">
+                            <source srcset="{{asset "illusions-book.webp"}}" type="image/webp">
+                            <img src="{{asset "illusions-book.jpg"}}" width="175" height="250" alt="Обложка книги 'Лицевая сторона иллюзий'">
+                        </picture>
+                    </a>
+                </div>
+                <div class="book__description">
+                    <p>Моя первая книга. Сборник повестей и рассказов в жанре философской фантастики.</p>
+                    <p>Пять историй о том, как мы верим в своё.<br>
+                        О том, сколько сил даёт эта вера.<br>
+                        И чего она порой нам стоит.</p>
+                    <p><a href="https://illusions-book.ru" target="_blank">Сайт книги</a></p>
+                    <p>У книги есть дополнительные материалы:</p>
+                    <ul>
+                        <li>
+                            <a href="https://project489.ru" target="_blank">Проект 489</a> —
+                            симулятор исследователя в секретном проекте после событий книги.
+                        </li>
+                        <li>
+                            <a href="https://project487.ru" target="_blank">Проект 487</a> —
+                            сайт о книге с секретами.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <section class="document-section">
             <header>
                 <h2 class="document-section__header">
@@ -27,170 +63,6 @@
                     </li>
                 {{/each}}
             </ul>
-        </section>
-
-        {{#if literature}}
-        <section class="document-section" lang="ru">
-            <header>
-                <h2 class="document-section__header">
-                    <a id="literature" href="#literature" class="anchor-link">
-                        Литература
-                    </a>
-                </h2>
-            </header>
-            <ul class="literature" id="literature-container">
-                {{#each literature}}
-                    <li class="literature__item">
-                        <article class="literature__story">
-                            <h3 class="literature__title">
-                                {{{this.title}}}
-                            </h3>
-                            <img
-                                class="literature__cover"
-                                src="{{storyCover this.cover}}"
-                                alt='Обложка для книги "{{{this.title}}}"'
-                                width="180"
-                                height="180">
-                            <div class="literature__info">
-                                <div class="literature__published {{#if this.audio}}literature__published_audio{{/if}}">
-                                    {{this.published}}
-                                    {{#if this.audio}}
-                                        <svg class="literature__audiobook-pic"
-                                             xmlns="http://www.w3.org/2000/svg"
-                                             viewBox="0 0 64 64"
-                                             width="128"
-                                             height="128"
-                                             fill="none"
-                                             stroke="currentColor"
-                                             stroke-width="2"
-                                             stroke-linecap="round"
-                                             stroke-linejoin="round">
-                                            <title>Доступна аудиокнига</title>
-                                            <desc>Доступна аудиокнига</desc>
-                                            <path d="M10 12h32v40H10zm0 0v40m32-40v40M14 18h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m10-24c2 2 2 6 0 8m4-12c3 3 3 10 0 13m4-17c4 4 4 14 0 18"/>
-                                        </svg>
-                                    {{/if}}
-                                </div>
-                                <div class="literature__type">
-                                    {{{this.type}}}
-                                </div>
-                                {{#if this.cycle}}
-                                    <div class="literature__cycle">
-                                        Цикл: {{{this.cycle}}}
-                                    </div>
-                                {{/if}}
-                                <div class="literature__annotation">
-                                    {{{this.annotation}}}
-                                </div>
-                                <ul class="literature__links">
-                                    {{#if this.litResLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.litResLink}}"
-                                               class="literature__link literature__link_litres"
-                                               target="_blank"
-                                               rel="noopener">
-                                                LitRes
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                    {{#if this.ozonLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.ozonLink}}"
-                                               class="literature__link literature__link_ozon"
-                                               target="_blank"
-                                               rel="noopener">
-                                                OZON
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                    {{#if this.prozaLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.prozaLink}}"
-                                               class="literature__link literature__link_proza"
-                                               target="_blank"
-                                               rel="noopener">
-                                                Проза.ру
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                    {{#if this.authorTodayLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.authorTodayLink}}"
-                                               class="literature__link literature__link_author-today"
-                                               target="_blank"
-                                               rel="noopener">
-                                                Author.Today
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                </ul>
-                            </div>
-                        </article>
-                    </li>
-                {{/each}}
-            </ul>
-        </section>
-        {{/if}}
-
-        <section class="document-section">
-            <header>
-                <h2 class="document-section__header">
-                    <a id="links234" href="#links234" class="anchor-link">
-                        Ссылки
-                    </a>
-                </h2>
-            </header>
-            <ul>
-                <li>
-                    <a rel="noopener" target="_blank" href="https://life.underlime.net?utm_source=andre.life">Underlime Game of Life</a>
-                </li>
-                <li>
-                    <a rel="noopener" target="_blank" href="https://underlime.net?utm_source=andre.life">Underlime museum</a>
-                </li>
-            </ul>
-        </section>
-
-        <section class="document-section" lang="ru">
-            <header>
-                <h2 class="document-section__header">
-                    <a id="tech-talks" href="#tech-talks" class="anchor-link">
-                        Технические выступления
-                    </a>
-                </h2>
-            </header>
-            <ul class="tech-talks">
-                {{#each techTalks}}
-                    <li class="tech-talks__item">
-                        <a href="{{this.link}}" class="tech-talks__link_pic" target="_blank" rel="noopener">
-                            <img src="{{asset this.picBaseName}}" alt='Картинка для доклада "{{this.title}}"' width="{{this.pic.width}}" height="{{this.pic.height}}">
-                        </a>
-                        <a href="{{this.link}}" class="tech-talks__link_title" target="_blank" rel="noopener">
-                            <h3 class="tech-talks__header">{{this.title}}</h3>
-                        </a>
-                        <div class="tech-talks__published">
-                            {{this.published}}
-                        </div>
-                        <div class="tech-talks__description">
-                            {{#each this.description}}
-                                <p class="tech-talks__paragraph">{{{this}}}</p>
-                            {{/each}}
-                        </div>
-                    </li>
-                {{/each}}
-            </ul>
-        </section>
-
-        <section class="document-section">
-            <header>
-                <h2 class="document-section__header">
-                    <a id="wish-list" href="#wish-list" class="anchor-link">
-                        Виш-лист
-                    </a>
-                </h2>
-            </header>
-            <p>
-                Да, у&nbsp;меня есть <a href="/wish-list.html">виш-лист</a>
-            </p>
         </section>
     {{/content}}
 {{/extend}}
