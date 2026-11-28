@@ -8,6 +8,5 @@ exports.PROJECT_DIR = PROJECT_DIR;
 exports.DATA_DIR = path.join(PROJECT_DIR, 'data');
 exports.SRC_DIR = path.join(PROJECT_DIR, 'src');
 exports.ASSET_DIR = path.join(PROJECT_DIR, 'src', 'assets');
-exports.STORY_COVERS_DIR = path.join(exports.ASSET_DIR, 'story-covers');
 exports.LAYOUT_FILE = path.join(PROJECT_DIR, 'src', 'templates', 'layout', 'main.hbs');
 exports.BUILD_DIR = path.join(PROJECT_DIR, 'build');

@@ -2,7 +2,6 @@ const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
 const yaml = require('js-yaml');
-const merge = require('object-assign-deep');
 const {DATA_DIR, IS_PROD} = require('./consts');
 
 const commonData = yaml.load(fs.readFileSync(path.join(DATA_DIR, 'common.yaml')));
@@ -13,11 +12,6 @@ exports.getPageContext = async function getPageContext(file) {
 
     const templatePath = path.join(DATA_DIR, 'pages', `${pageName}.yaml`);
     const pageData = yaml.load(await fsp.readFile(templatePath));
-    const context = merge({}, commonData, pageData);
-    context.addMetrika = IS_PROD;
-
-    if (context.techTalks) {
-        context.techTalks = await handleVideoLinkList(context.techTalks);
-    }
+    const context = {...commonData, ...pageData, addMetrika: IS_PROD};
     return {pageName, context};
 };

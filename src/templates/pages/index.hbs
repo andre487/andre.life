@@ -5,10 +5,6 @@
 
     {{#content "description"}}Страница Андрея Прокопюка{{/content}}
 
-    {{#content "head"}}
-        <link rel="stylesheet" href="{{asset "index.css"}}">
-    {{/content}}
-
     {{#content "content"}}
         <section class="document-section">
             <header>
@@ -28,109 +24,6 @@
                 {{/each}}
             </ul>
         </section>
-
-        {{#if literature}}
-        <section class="document-section" lang="ru">
-            <header>
-                <h2 class="document-section__header">
-                    <a id="literature" href="#literature" class="anchor-link">
-                        Литература
-                    </a>
-                </h2>
-            </header>
-            <ul class="literature" id="literature-container">
-                {{#each literature}}
-                    <li class="literature__item">
-                        <article class="literature__story">
-                            <h3 class="literature__title">
-                                {{{this.title}}}
-                            </h3>
-                            <img
-                                class="literature__cover"
-                                src="{{storyCover this.cover}}"
-                                alt='Обложка для книги "{{{this.title}}}"'
-                                width="180"
-                                height="180">
-                            <div class="literature__info">
-                                <div class="literature__published {{#if this.audio}}literature__published_audio{{/if}}">
-                                    {{this.published}}
-                                    {{#if this.audio}}
-                                        <svg class="literature__audiobook-pic"
-                                             xmlns="http://www.w3.org/2000/svg"
-                                             viewBox="0 0 64 64"
-                                             width="128"
-                                             height="128"
-                                             fill="none"
-                                             stroke="currentColor"
-                                             stroke-width="2"
-                                             stroke-linecap="round"
-                                             stroke-linejoin="round">
-                                            <title>Доступна аудиокнига</title>
-                                            <desc>Доступна аудиокнига</desc>
-                                            <path d="M10 12h32v40H10zm0 0v40m32-40v40M14 18h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m-24 4h24m10-24c2 2 2 6 0 8m4-12c3 3 3 10 0 13m4-17c4 4 4 14 0 18"/>
-                                        </svg>
-                                    {{/if}}
-                                </div>
-                                <div class="literature__type">
-                                    {{{this.type}}}
-                                </div>
-                                {{#if this.cycle}}
-                                    <div class="literature__cycle">
-                                        Цикл: {{{this.cycle}}}
-                                    </div>
-                                {{/if}}
-                                <div class="literature__annotation">
-                                    {{{this.annotation}}}
-                                </div>
-                                <ul class="literature__links">
-                                    {{#if this.litResLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.litResLink}}"
-                                               class="literature__link literature__link_litres"
-                                               target="_blank"
-                                               rel="noopener">
-                                                LitRes
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                    {{#if this.ozonLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.ozonLink}}"
-                                               class="literature__link literature__link_ozon"
-                                               target="_blank"
-                                               rel="noopener">
-                                                OZON
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                    {{#if this.prozaLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.prozaLink}}"
-                                               class="literature__link literature__link_proza"
-                                               target="_blank"
-                                               rel="noopener">
-                                                Проза.ру
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                    {{#if this.authorTodayLink}}
-                                        <li class="literature__links-item">
-                                            <a href="{{this.authorTodayLink}}"
-                                               class="literature__link literature__link_author-today"
-                                               target="_blank"
-                                               rel="noopener">
-                                                Author.Today
-                                            </a>
-                                        </li>
-                                    {{/if}}
-                                </ul>
-                            </div>
-                        </article>
-                    </li>
-                {{/each}}
-            </ul>
-        </section>
-        {{/if}}
 
         <section class="document-section">
             <header>

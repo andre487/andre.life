@@ -11,7 +11,6 @@ const {
     BUILD_DIR,
     PROJECT_DIR,
     ASSET_DIR,
-    STORY_COVERS_DIR,
 } = require('./gulp-helpers/consts');
 
 const pagesPaths = path.join(SRC_DIR, 'templates', 'pages', '*.hbs');
@@ -64,16 +63,6 @@ async function copyImages() {
     );
 }
 
-async function copyStoryCovers() {
-    return pipeline(
-        gulp.src([
-            path.join(STORY_COVERS_DIR, '*.png'),
-            path.join(STORY_COVERS_DIR, '*.jpg'),
-        ], {encoding: false}),
-        gulp.dest(path.join(BUILD_DIR, 'assets', 'story-covers')),
-    );
-}
-
 function copyRootFiles() {
     return pipeline(
         gulp.src(path.join(PROJECT_DIR, 'src', 'root-files', '*'), {encoding: false}),
@@ -86,7 +75,6 @@ const build = gulp.series(
     gulp.parallel(
         buildCss,
         copyImages,
-        copyStoryCovers,
         copyRootFiles,
     ),
     buildPages,
