@@ -5,16 +5,11 @@ const gulp = require('gulp');
 const gulpCleanCss = require('gulp-cleaner-css');
 const gulpHtmlMinify = require('gulp-htmlmin');
 const {pipeline} = require('readable-stream');
-const {
-    compilePages,
-    buildSitemap,
-    getYouTubeData,
-} = require('./gulp-helpers');
+const {compilePages, buildSitemap} = require('./gulp-helpers');
 const {
     SRC_DIR,
     BUILD_DIR,
     PROJECT_DIR,
-    YT_DATA_DIR,
     ASSET_DIR,
     STORY_COVERS_DIR,
 } = require('./gulp-helpers/consts');
@@ -26,14 +21,6 @@ function removeBuildDir() {
         return Promise.resolve();
     }
     return fsp.rm(BUILD_DIR, {recursive: true});
-}
-
-function fetchYouTubeData() {
-    return pipeline(
-        gulp.src(pagesPaths, {encoding: false}),
-        getYouTubeData,
-        gulp.dest(YT_DATA_DIR),
-    );
 }
 
 function buildPages() {
@@ -72,8 +59,6 @@ async function copyImages() {
         gulp.src([
             path.join(ASSET_DIR, '*.png'),
             path.join(ASSET_DIR, '*.jpg'),
-            path.join(YT_DATA_DIR, '*.png'),
-            path.join(YT_DATA_DIR, '*.jpg'),
         ], {encoding: false}),
         gulp.dest(path.join(BUILD_DIR, 'assets')),
     );
@@ -108,9 +93,5 @@ const build = gulp.series(
     buildSitemap,
 );
 
-gulp.task('fetch-yt-data', fetchYouTubeData);
 gulp.task('build', build);
-gulp.task('default', gulp.series(
-    fetchYouTubeData,
-    build,
-));
+gulp.task('default', build);

@@ -135,54 +135,6 @@
         <section class="document-section">
             <header>
                 <h2 class="document-section__header">
-                    <a id="links234" href="#links234" class="anchor-link">
-                        Ссылки
-                    </a>
-                </h2>
-            </header>
-            <ul>
-                <li>
-                    <a rel="noopener" target="_blank" href="https://life.underlime.net?utm_source=andre.life">Underlime Game of Life</a>
-                </li>
-                <li>
-                    <a rel="noopener" target="_blank" href="https://underlime.net?utm_source=andre.life">Underlime museum</a>
-                </li>
-            </ul>
-        </section>
-
-        <section class="document-section" lang="ru">
-            <header>
-                <h2 class="document-section__header">
-                    <a id="tech-talks" href="#tech-talks" class="anchor-link">
-                        Технические выступления
-                    </a>
-                </h2>
-            </header>
-            <ul class="tech-talks">
-                {{#each techTalks}}
-                    <li class="tech-talks__item">
-                        <a href="{{this.link}}" class="tech-talks__link_pic" target="_blank" rel="noopener">
-                            <img src="{{asset this.picBaseName}}" alt='Картинка для доклада "{{this.title}}"' width="{{this.pic.width}}" height="{{this.pic.height}}">
-                        </a>
-                        <a href="{{this.link}}" class="tech-talks__link_title" target="_blank" rel="noopener">
-                            <h3 class="tech-talks__header">{{this.title}}</h3>
-                        </a>
-                        <div class="tech-talks__published">
-                            {{this.published}}
-                        </div>
-                        <div class="tech-talks__description">
-                            {{#each this.description}}
-                                <p class="tech-talks__paragraph">{{{this}}}</p>
-                            {{/each}}
-                        </div>
-                    </li>
-                {{/each}}
-            </ul>
-        </section>
-
-        <section class="document-section">
-            <header>
-                <h2 class="document-section__header">
                     <a id="wish-list" href="#wish-list" class="anchor-link">
                         Виш-лист
                     </a>

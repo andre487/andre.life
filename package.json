@@ -12,11 +12,12 @@
     "deps": "npm i --no-audit",
     "deps:ci": "npm ci --no-audit",
     "lint": "eslint .",
-    "test": "npm run lint",
     "http": "http-server ./build -a localhost --port 0 -c-1 -d -i",
     "dev": "./scripts/run-dev.sh",
     "build": "gulp",
-    "build:watch": "nodemon --watch src --watch data --watch gulp-helpers --watch gulpfile.js --ext '*' --exec npm run build"
+    "build:watch": "nodemon --watch src --watch data --watch gulp-helpers --watch gulpfile.js --ext '*' --exec npm run build",
+    "test": "npm run lint",
+    "start": "npm run dev"
   },
   "author": "Andrey Prokopyuk <der-morgenstern@yandex.ru> (https://andre.life)",
   "license": "MIT",
@@ -33,14 +34,11 @@
     "handlebars-layouts": "^3.1.4",
     "http-server": "^14.1.1",
     "js-yaml": "^4.1.0",
-    "moment": "^2.30.0",
-    "node-fetch": "^2.7.0",
     "node-html-parser": "^6.1.12",
     "nodemon": "^3.0.2",
     "object-assign-deep": "^0.4.0",
     "readable-stream": "^3.6.2",
     "through2": "^4.0.2",
-    "throw": "^1.1.1",
     "vinyl": "^3.0.0"
   }
 }
