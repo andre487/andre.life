@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -exuo pipefail
+set -euo pipefail
 set -m # Monitor mode for background tasks
 
 cd "$(dirname "$0")/.."

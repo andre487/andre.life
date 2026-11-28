@@ -4,7 +4,7 @@ const path = require('path');
 const gulp = require('gulp');
 const gulpCleanCss = require('gulp-cleaner-css');
 const gulpHtmlMinify = require('gulp-htmlmin');
-const {pipeline} = require('readable-stream');
+const {pipeline} = require('readable-stream').promises;
 const compilePages = require('./gulp-helpers/compile-pages');
 const {
     SRC_DIR,

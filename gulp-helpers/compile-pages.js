@@ -10,7 +10,7 @@ handlebarsLayouts.register(handlebars);
 handlebars.registerPartial('layout', fs.readFileSync(LAYOUT_FILE, 'utf8'));
 registerHelpers(handlebars);
 
-module.exports = through.obj((file, encoding, callback) => {
+module.exports = through.objectTransform((file, encoding, callback) => {
     if (file.isNull() || file.isDirectory()) {
         return callback(null, file);
     }

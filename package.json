@@ -22,17 +22,19 @@
   "author": "Andrey Prokopyuk <der-morgenstern@yandex.ru> (https://andre.life)",
   "license": "MIT",
   "devDependencies": {
-    "eslint": "^8.56.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
     "eslint-config-google": "^0.14.0",
-    "gulp": "^5.0.0",
+    "globals": "^17.14.0",
+    "gulp": "^5.0.1",
     "gulp-cleaner-css": "^5.0.0",
     "gulp-htmlmin": "^5.0.1",
-    "handlebars": "^4.7.8",
+    "handlebars": "^4.7.10",
     "handlebars-layouts": "^3.1.4",
     "http-server": "^14.1.1",
-    "js-yaml": "^4.1.0",
-    "nodemon": "^3.0.2",
-    "readable-stream": "^3.6.2",
-    "through2": "^4.0.2"
+    "js-yaml": "^5.5.0",
+    "nodemon": "^3.1.14",
+    "readable-stream": "^4.8.0",
+    "through2": "^5.0.13"
   }
 }
