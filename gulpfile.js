@@ -6,7 +6,6 @@ const gulpCleanCss = require('gulp-cleaner-css');
 const gulpHtmlMinify = require('gulp-htmlmin');
 const {pipeline} = require('readable-stream');
 const {
-    addCspHashes,
     compilePages,
     buildSitemap,
     getYouTubeData,
@@ -48,13 +47,10 @@ function buildPages() {
             removeRedundantAttributes: true,
             removeScriptTypeAttributes: true,
             removeStyleLinkTypeAttributes: true,
-        }),
-        addCspHashes,
-        gulpHtmlMinify({
-            collapseWhitespace: true,
-            collapseBooleanAttributes: true,
             removeAttributeQuotes: true,
             removeOptionalTags: true,
+            collapseWhitespace: true,
+            collapseBooleanAttributes: true,
             sortAttributes: true,
             sortClassName: true,
             useShortDoctype: true,
