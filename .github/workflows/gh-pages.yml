@@ -5,8 +5,10 @@ on:
     branches: [master]
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +20,19 @@ jobs:
         env:
           NODE_ENV: prod
         run: npm run build
-      - name: Publish content to GitHub Pages
-        uses: andre487/publish-to-orphan-gh-pages@v1.2.4
+      - uses: actions/upload-pages-artifact@v5
         with:
-          deploy_private_key: ${{ secrets.GH_PAGES_DEPLOY_PRIVATE_KEY }}
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
