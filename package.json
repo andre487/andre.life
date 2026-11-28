@@ -9,21 +9,17 @@
   },
   "scripts": {
     "audit": "npm audit --omit=dev",
-    "deps": "npm i --no-audit && npm run audit",
-    "deps:ci": "npm ci --no-audit && npm run audit",
-    "dev": "http-server ./build -a localhost --port 0 -c-1 -d -i",
+    "deps": "npm i --no-audit",
+    "deps:ci": "npm ci --no-audit",
     "lint": "eslint .",
     "test": "npm run lint",
+    "http": "http-server ./build -a localhost --port 0 -c-1 -d -i",
+    "dev": "./scripts/run-dev.sh",
     "build": "gulp",
-    "build:watch": "nodemon --watch src --watch data --watch gulp-helpers --watch gulpfile.js --ext '*' --exec npm run build",
-    "prepare": "husky install"
+    "build:watch": "nodemon --watch src --watch data --watch gulp-helpers --watch gulpfile.js --ext '*' --exec npm run build"
   },
-  "author": "Andrey Prokopyuk <andrey.prokopyuk@gmail.com> (https://andre.life)",
+  "author": "Andrey Prokopyuk <der-morgenstern@yandex.ru> (https://andre.life)",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/andre487/andre.life/issues"
-  },
-  "homepage": "https://github.com/andre487/andre.life#readme",
   "devDependencies": {
     "@types/node": "^22.10.5",
     "csp-hash-generator": "^0.0.3",
@@ -38,7 +34,6 @@
     "handlebars": "^4.7.8",
     "handlebars-layouts": "^3.1.4",
     "http-server": "^14.1.1",
-    "husky": "^8.0.3",
     "js-yaml": "^4.1.0",
     "moment": "^2.30.0",
     "node-fetch": "^2.7.0",
