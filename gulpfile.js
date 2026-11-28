@@ -5,7 +5,7 @@ const gulp = require('gulp');
 const gulpCleanCss = require('gulp-cleaner-css');
 const gulpHtmlMinify = require('gulp-htmlmin');
 const {pipeline} = require('readable-stream');
-const {compilePages, buildSitemap} = require('./gulp-helpers');
+const compilePages = require('./gulp-helpers/compile-pages');
 const {
     SRC_DIR,
     BUILD_DIR,
@@ -45,7 +45,7 @@ function buildPages() {
     );
 }
 
-async function buildCss() {
+function buildCss() {
     return pipeline(
         gulp.src(path.join(ASSET_DIR, '**', '*.css'), {encoding: false}),
         gulpCleanCss(),
@@ -53,7 +53,7 @@ async function buildCss() {
     );
 }
 
-async function copyImages() {
+function copyImages() {
     return pipeline(
         gulp.src([
             path.join(ASSET_DIR, '*.png'),
@@ -80,7 +80,6 @@ const build = gulp.series(
         copyRootFiles,
     ),
     buildPages,
-    buildSitemap,
 );
 
 gulp.task('build', build);

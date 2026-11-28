@@ -24,7 +24,6 @@
   "devDependencies": {
     "eslint": "^8.56.0",
     "eslint-config-google": "^0.14.0",
-    "glob": "^10.3.10",
     "gulp": "^5.0.0",
     "gulp-cleaner-css": "^5.0.0",
     "gulp-htmlmin": "^5.0.1",
