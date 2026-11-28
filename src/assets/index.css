@@ -1,0 +1,12 @@
+.book {
+    display: flex;
+    gap: 20px;    
+}
+
+.book__description p:first-of-type {
+    margin-top: 0;
+}
+
+.book__link {
+    text-decoration: none;
+}

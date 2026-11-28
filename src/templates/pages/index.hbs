@@ -1,11 +1,50 @@
 {{#extend "layout" page="index"}}
     {{#content "head"}}
         <meta name="google-site-verification" content="R71LZgXmhewXH4QOZl3IzTLY7iM7b2cq_rs7IQZIdzY" />
+        <link rel="stylesheet" href="{{asset "index.css"}}">
     {{/content}}
 
     {{#content "description"}}Страница Андрея Прокопюка{{/content}}
 
     {{#content "content"}}
+        <section class="document-section">
+            <header>
+                <h2 class="document-section__header">
+                    <a id="illusions-book" href="#illusions-book" class="anchor-link">
+                        Лицевая сторона иллюзий
+                    </a>
+                </h2>
+            </header>
+            <div class="book">
+                <div class="book__section book__cover">
+                    <a href="https://illusions-book.ru" target="_blank" class="book__link">
+                        <picture>
+                            <source srcset="{{asset "illusions-book.avif"}}" type="image/avif">
+                            <source srcset="{{asset "illusions-book.webp"}}" type="image/webp">
+                            <img src="{{asset "illusions-book.jpg"}}" height="250" alt="Обложка книги 'Лицевая сторона иллюзий'">
+                        </picture>
+                    </a>
+                </div>
+                <div class="book__section book__description">
+                    <p>Моя первая книга. Сборник повестей и рассказов в жанре философской фантастики.</p>
+                    <p>Пять историй о том, как мы верим в своё.<br>
+                        О том, сколько сил даёт эта вера.<br>
+                        И чего она порой нам стоит.</p>
+                    <p>У книги есть дополнительные материалы в виде двух игр:</p>
+                    <ul>
+                        <li>
+                            <a href="https://project487.ru">Проект 489</a> —
+                            симулятор рабочего стола, где можно поиграть за исследователя в секретном проекте после событий книги.
+                        </li>
+                        <li>
+                            <a href="https://project487.ru">Проект 487</a> —
+                            сайт о книге с секретами.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <section class="document-section">
             <header>
                 <h2 class="document-section__header">

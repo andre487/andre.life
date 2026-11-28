@@ -58,6 +58,8 @@ async function copyImages() {
         gulp.src([
             path.join(ASSET_DIR, '*.png'),
             path.join(ASSET_DIR, '*.jpg'),
+            path.join(ASSET_DIR, '*.avif'),
+            path.join(ASSET_DIR, '*.webp'),
         ], {encoding: false}),
         gulp.dest(path.join(BUILD_DIR, 'assets')),
     );
